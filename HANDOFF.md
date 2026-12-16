@@ -1,4 +1,4 @@
-# NCAA goalkeeper history chart: handoff, Dec 16, 2026 (written about 2:30 PM ET, refreshed about 2:40 PM ET)
+# NCAA goalkeeper history chart: handoff, Dec 16, 2026 (written about 2:30 PM ET, refreshed about 2:40 PM ET, updated about 3:20 PM ET)
 
 You are taking over Billy V's "History of College Goalkeepers" chart on everybodysoccer.com from his previous bot, which ran on a different account. You can't see that bot's computer, memory or chat history. This folder has what you need. Read this file first.
 
@@ -23,10 +23,10 @@ Folder: `/Users/williamreno/grok/ncaahistory/handoff/2026-12-16/` on Billy's Mac
 ## 2. Chart files and current state (Dec 16, 2026)
 | File | Path on the Mac | MD5 |
 |---|---|---|
-| Chart code block | `/Users/williamreno/grok/ncaahistory/code-block.txt` | `d0ec8848ae05885aba040b4444f08c38` (760,570 bytes) |
-| Local preview | `/Users/williamreno/grok/ncaahistory/preview/index.html` | `6ae820704f70a16ef06065171a9e2c29` |
+| Chart code block | `/Users/williamreno/grok/ncaahistory/code-block.txt` | `c23295456e70ea04973164a5af0e8a96` (762,130 bytes) |
+| Local preview | `/Users/williamreno/grok/ncaahistory/preview/index.html` | `fe239b1860de23260838cae0bdd26ebe` (762,496 bytes) |
 
-- The decoded JavaScript of both files is identical (MD5 `7fe239f048f932b66c7d2f76b5c904a0`). `preview/index.html` is the code block wrapped in a standalone HTML page.
+- The decoded JavaScript of both files is identical (MD5 `7a44e69a25da8492f7f3b86434e37ca2`). `preview/index.html` is the code block wrapped in a standalone HTML page.
 - PLAYER_PHOTOS has **442** entries. Every photo src is on Billy's Squarespace CDN except the 10 Getty srcs (section 5).
 - Backups live in `/Users/williamreno/grok/ncaahistory/backups/<YYYY-MM-DD>/`, and that folder holds loose files only. Today's is `backups/2026-12-16/`.
 - Prepared photos waiting for Billy go in `/Users/williamreno/grok/ncaahistory/uploadpics/`. After the photo rehost it held only `.DS_Store`.
@@ -65,7 +65,7 @@ The decorated score is computed by `collectStats(rows, gender)`, which adds thes
 `DATA.careerSurvey = { keepers: [...], removed: [...] }`
 - `keepers`: keepers explicitly queued for a career survey, as `{"name": "...", "gender": "men"|"women"}`.
 - `removed`: keepers whose survey is done, as `{"name", "gender", "lastSurveyed": 2026}` (some older entries have no lastSurveyed, and some carry a "note").
-- On the live chart: 354 in keepers, 2,299 in removed.
+- On the live chart: 342 in keepers, 2,330 in removed.
 - When a survey is stored, the keeper gets `complete: true` on their careerYears rows, is added to `careerSurvey.removed` with `lastSurveyed` set to the survey year, and is taken off `careerSurvey.keepers` if listed. Billy's standing rule: don't leave a surveyed keeper on the board.
 - Automatic re-survey (`careerSurveyDue`): a keeper who played college or pro in season t is due again in year t+2 unless surveyed in t+2 or later. Keepers with no lastSurveyed count as last surveyed in 2026. After a re-survey, update lastSurveyed on the removed entry.
 
@@ -101,7 +101,7 @@ jsdom setup: `cd tools && npm install` installs jsdom into `tools/node_modules`.
 ## 7. GitHub publishing
 - Repo: https://github.com/billreno/ncaa-gk-history (branch main). Since Dec 16, chart updates go to GitHub instead of Billy pasting code into Squarespace.
 - Repo layout: `chart.html` (byte-identical to code-block.txt), `v/<hash>/chart.html` (immutable copy per version; hash = first 12 hex characters of the file's sha256), `index.html` (standalone preview), `version.json` (current version, path, MD5, sha256, bytes, published time), `README.md`, `.nojekyll`.
-- Current published version: `0eddfe6d3b57`, MD5 `d0ec8848ae05885aba040b4444f08c38` (includes the Wachsberger Hofstra women add; publish commit `b9a28f4`).
+- Current published version: `934c06e2f774`, MD5 `c23295456e70ea04973164a5af0e8a96` (includes the Wachsberger Hofstra women add and the 0.4+ survey of the 30 complete keepers; publish commit `26f814c`).
 - **Loader:** `tools/squarespace-loader.txt` is the snippet Billy pastes once into a Squarespace Code Block. It reads `version.json` from `https://raw.githubusercontent.com/billreno/ncaa-gk-history/main/` (about a 5-minute cache), loads `v/<hash>/chart.html`, injects it into the page and re-creates its script tags. It falls back to GitHub Pages if Billy turns Pages on.
 - **Publish after any chart change:** `DRY_RUN=1 EXPECT_MD5=<md5> bash tools/publish.sh <code-block.txt>` to test, then `EXPECT_MD5=<md5> bash tools/publish.sh <code-block.txt>` to commit, push and verify. By default it reads the Mac's `code-block.txt`. It refuses the preview index.html, refuses a big shrink unless ALLOW_SHRINK=1, and does nothing if the chart is unchanged. It clones the repo into `handoff/2026-12-16/publish-repo/` (kept outside tools/ for the folder rule).
 - The handoff copy of publish.sh was adjusted: paths point next to the script instead of `/workspace`, and on macOS, which has no `flock`, it uses a lock folder. It was tested with DRY_RUN=1 on the old bot's Linux computer: no change, nothing pushed.
@@ -114,12 +114,21 @@ The old account had other bots working on related projects: portraits bots (phot
 
 ## 9. Open work
 
-### (a) Survey of the 43 keepers at 0.4 or higher not yet fully surveyed: research finished
+### (a) Survey of the 43 keepers at 0.4 or higher not yet fully surveyed: 30 applied, 13 still on the board
 - Billy asked: "wonderful thank you. can you survey every gk that's at or over .4?" Of 2,162 keepers at 0.4 or higher, 43 weren't fully surveyed. Asked which to survey, **Billy answered: "Just the 43 that aren't fully surveyed."** Another 323 keepers were surveyed before and come due for re-survey in 2027. Those are not in scope.
 - **All 43 are now surveyed**, in five batches: `work/survey-04/batch1/` to `work/survey-04/batch5/`, each with historian-payload.md (the proposed row changes), summary.md and questions.md.
-- **Nothing from this survey is on the chart. Billy hasn't approved anything yet.** Show him the proposals and wait for his typed OK.
+- **Update, Dec 16 about 3:17 PM ET: the 30 keepers proposed complete are now on the chart and published.** Billy typed his own approvals: "d2 starts as half", "figure out the correct spelling for Stojakovic", and "remove martin, wommack, and shippee for now but any current gk in college (like them) need to resurface in 2027". The 13 that stay on the board got no change.
+- **Rules used:**
+  - Starter points = 0.1 × starts ÷ team games per season (the batch-50 fractional method in the payloads).
+  - **D2 starts count at half.** The only Division II starter credit among the 30 is Weston Joyner (Chico State): payload 0.09 at full scale, stored as 0.045, shown as 0.05. D2 starter credit elsewhere on the chart was not rescored.
+  - **Current college keepers resurface in 2027.** Martin, Wommack and Shippee, and every other keeper in this chunk still in college in 2026, are off the current need-to-survey board but come back on the 2027 board. With `lastSurveyed: 2026`, the due rule brings back any keeper whose college or pro span includes 2025, so no special value was needed. Verified in jsdom.
+- Still in college in 2026 among the 30: **Reiley Fitzpatrick** (Georgetown 2026), **Sarah Martin** (Minnesota), **Sarah Wommack** (Mississippi State), **Alessandra Bastidas** (Texas Southern), **Olivia Shippee** (Boston College). All five are off the current board and on the 2027 board. **Weston Joyner** also returns on the 2027 board, but under the ordinary t+2 rule (his last college season is 2025; he is not on the 2026 Chico State team).
+- **Spelling:** renamed the chart's "Nevena Stojokovic" to **"Nevena Stojakovic"**. The FIU rosters (2014, 2015, 2017), FIU stats pages (2014, 2015, 2017), the FIU record book, the UEFA player profile and Soccerdonna all spell it Stojakovic, and no source was found using Stojokovic. The careerYears row and the careerSurvey entry were updated; she has no PLAYER_PHOTOS entry. The old changelog note that kept "Stojokovic" was left as history.
+- Final scores (board display; stored value in brackets where different): Kokodynski 0.4, Gordon 0.1 [0.08], Velez 0.2, Stepovich 0.4, Zambetti 0.3 [0.25], Gardan 0.2, Ryan Curtis 0.2 [0.23], Gaffney 0.2 [0.23], McConnell 0.4, Joyner 0.05 [0.045], Watson 0.1 [0.12], Stojakovic 0.3 [0.26], Fitzpatrick 0.3 [0.33], Martin 0.3, Wommack 0.2 [0.17], Bastidas 0.2 [0.23], Lang 0.4, Cook 0.4, Malcolm 0.4, Miki Wilson 0.4, Markert 0.4, Loseke 0.4, Onstad 0.4, McDowell 0.4, Shippee 0.4, Elsby 0.4, Middleman 0.4, DeCrane 0.4, Susan Curtis 0.4, Vogler 0.4. All 30 have complete:true on their college rows and are in careerSurvey.removed with lastSurveyed 2026. The batch-5 school-rank keepers already had careerYears rows, so those rows were marked complete instead of added again.
+- **The 13 that remain on the need-to-survey board, unchanged:** Tom Tate, Brian Mullen, Matt Mozynski, Brie Haynes, Carly McCabe, Heather Joye, Katie Marcy, Lindsay Allen, Rachel Bachtel, Sarah Reginio, Stacy Himes, Shannon Myers, Stacey Adams. Their questions below are still open.
+- Backups: `backups/2026-12-16/pre-survey04-1515-code-block.txt` and `-index.html`. The need-to-survey board went from 487 to 457 keepers.
 - Proposed outcome: **30 proposed complete** (complete:true, added to careerSurvey.removed with lastSurveyed 2026) and **13 stay on the board**. Note: the count relayed at handoff time said 29 complete and 14 on the board, but the five batch summaries list 30 complete and 13 on the board. Go by the summaries and payloads.
-- **Starter-credit method is open:** Billy was asked which to use, 0.1 × starts ÷ team games per season (the proposed method, batch-50 rule) or a flat 0.1 per starting season (the Dec 16 gap rounds used 0.1 per season as primary starter and 0.05 for a split). **No answer yet.** The proposed scores below use the fractional method.
+- **Starter-credit method:** the applied scores use 0.1 × starts ÷ team games per season (the batch-50 fractional method), as the task specified.
 - `work/survey-04/scope/keepers.csv` lists all 2,162 keepers with score, est flag, survey status and so on. `work/survey-04/scope/scope43.json` is the list of the 43. Saved source pages are in `work/survey-04/src/`, and search and stats pulls are in `work/survey-04/scope/`.
 - Survey rules: `tools/survey-standing-rules.md`. Format example: `tools/example-survey-batch-payload.md`. Include starter status in every survey.
 
@@ -215,7 +224,7 @@ The 43 (chart schools and years; "est" means the score is an estimate):
 | 42 | 5 | Susan Curtis | 0.4 | 0.4 | complete | Rutgers 1993–1996 |
 | 43 | 5 | Valerie Vogler | 0.4 | 0.4 | complete | LSU 2004–2007 |
 
-#### Open questions (Q1–Q17, from the batch questions.md files; none answered yet)
+#### Open questions (Q1–Q17, from the batch questions.md files; Q5, Q6, Q7 and Q9 answered by Billy's approvals above, the rest still open for the 13 on the board)
 1. **Tom Tate**: USD's guide says four Flash seasons; StatsCrew shows 1998–2000. Default: keep pro 1998–2000 (1.2), mark complete. Or hold him until a fourth year is sourced?
 2. **Brian Mullen**: Gonzaga 1998 was a sit-out year (Spokesman-Review), so I propose dropping its 0.1 starter credit (0.4 → 0.3). His USF 1995–97 0.3 is still a fallback ("three good seasons"), with no record book found. Default: apply the drop, leave him on the board.
 3. **Lorenzo Gordon**: ODU 2024 starts not found (Arnesen was the main keeper). Default: 2024 row with no points, mark complete.
@@ -248,6 +257,7 @@ The full research folder is `work/hofstra-gap/`: Hofstra roster pages by year (`
 Billy said: "and there's GOTTA be a better pic of mary lou breen". Her current chart photo:
 https://images.squarespace-cdn.com/content/52b21c53e4b0f4d6ae2f6fc7/2652572f-4ccd-4721-b5e3-cc8e8b4ebccc/mary_lou_breen_1_main.jpg (caption "1981, UConn Athletics").
 - **No better photo was found, so the current one stays.**
+- **Pending Breen photo swap:** a new 1981 Hartford Courant action shot is in `uploadpics/mary_lou_breen_1_main.jpg` (MD5 `1aedc8d64ee7c2df837395d35e3e28d9`). It is waiting on Billy's Squarespace upload and the CDN link. The caption will be "1981, Hartford Courant". Don't touch uploadpics until then.
 - The only alternative found is a grainy 1977 Spartan (Castleton State) action shot.
 - Leads not yet checked: the UConn Nutmeg yearbooks 1979–82 on e-yearbooks, newspapers.com, and the CT Soccer Hall of Fame 2015 photos. Billy has e-yearbooks and newspapers.com access and can log an assistant in.
 - **Billy has seen this result.**
