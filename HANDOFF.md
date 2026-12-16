@@ -1,4 +1,4 @@
-# NCAA goalkeeper history chart: handoff, Dec 16, 2026 (written about 2:30 PM ET, refreshed about 2:40 PM ET, updated about 3:20 PM ET, and about 4:05 PM ET)
+# NCAA goalkeeper history chart: handoff, Dec 16, 2026 (written about 2:30 PM ET, refreshed about 2:40 PM ET, updated about 3:20 PM ET, and about 4:05 PM ET, and about 6:31 PM ET)
 
 You are taking over Billy V's "History of College Goalkeepers" chart on everybodysoccer.com from his previous bot, which ran on a different account. You can't see that bot's computer, memory or chat history. This folder has what you need. Read this file first.
 
@@ -23,10 +23,10 @@ Folder: `/Users/williamreno/grok/ncaahistory/handoff/2026-12-16/` on Billy's Mac
 ## 2. Chart files and current state (Dec 16, 2026)
 | File | Path on the Mac | MD5 |
 |---|---|---|
-| Chart code block | `/Users/williamreno/grok/ncaahistory/code-block.txt` | `d60f1d858ff64602f05292d1e244720a` (764,436 bytes) |
-| Local preview | `/Users/williamreno/grok/ncaahistory/preview/index.html` | `5ff950fce34de3bba7f7b0ad3d91ad12` (764,802 bytes) |
+| Chart code block | `/Users/williamreno/grok/ncaahistory/code-block.txt` | `247f8481a81455588bf4abdf6ad997f6` (764,710 bytes) |
+| Local preview | `/Users/williamreno/grok/ncaahistory/preview/index.html` | `91be670cca150e59db3c15a5675a552a` (765,076 bytes) |
 
-- The decoded JavaScript of both files is identical (MD5 `6fa3aa90306946476f20729d1a76f2e3`). `preview/index.html` is the code block wrapped in a standalone HTML page.
+- The decoded JavaScript of both files is identical (MD5 `aca84b79ab476fdad529fb2ff43d226e`). `preview/index.html` is the code block wrapped in a standalone HTML page.
 - PLAYER_PHOTOS has **442** entries. Every photo src is on Billy's Squarespace CDN except the 10 Getty srcs (section 5).
 - Backups live in `/Users/williamreno/grok/ncaahistory/backups/<YYYY-MM-DD>/`, and that folder holds loose files only. Today's is `backups/2026-12-16/`.
 - Prepared photos waiting for Billy go in `/Users/williamreno/grok/ncaahistory/uploadpics/`. After the photo rehost it held only `.DS_Store`.
@@ -101,7 +101,7 @@ jsdom setup: `cd tools && npm install` installs jsdom into `tools/node_modules`.
 ## 7. GitHub publishing
 - Repo: https://github.com/billreno/ncaa-gk-history (branch main). Since Dec 16, chart updates go to GitHub instead of Billy pasting code into Squarespace.
 - Repo layout: `chart.html` (byte-identical to code-block.txt), `v/<hash>/chart.html` (immutable copy per version; hash = first 12 hex characters of the file's sha256), `index.html` (standalone preview), `version.json` (current version, path, MD5, sha256, bytes, published time), `README.md`, `.nojekyll`.
-- Current published version: `0dec531b51b1`, MD5 `d60f1d858ff64602f05292d1e244720a` (includes the survey answers for Tate, Marcy, Bachtel and Himes, and the chart-wide Division II starter halving; publish commit `3a7b073`, published 4:03 PM ET). Previous: `e3f450e8abb5`, MD5 `079034e9396554fdb5aa46ea1c41dfe5` (survey answers only; commit `3b3aa9e`, 3:56 PM ET); before that `934c06e2f774`, MD5 `c23295456e70ea04973164a5af0e8a96` (commit `26f814c`).
+- Current published version: `fd9d4b88249f`, MD5 `247f8481a81455588bf4abdf6ad997f6` (includes the Breen photo swap to the full 1981 Hartford Courant page; publish commit `316f3b2`, published 6:30 PM ET). Previous: `0dec531b51b1`, MD5 `d60f1d858ff64602f05292d1e244720a` (commit `3a7b073`); before that `e3f450e8abb5`, MD5 `079034e9396554fdb5aa46ea1c41dfe5` (commit `3b3aa9e`), and `934c06e2f774`, MD5 `c23295456e70ea04973164a5af0e8a96` (commit `26f814c`).
 - **Loader:** `tools/squarespace-loader.txt` is the snippet Billy pastes once into a Squarespace Code Block. It reads `version.json` from `https://raw.githubusercontent.com/billreno/ncaa-gk-history/main/` (about a 5-minute cache), loads `v/<hash>/chart.html`, injects it into the page and re-creates its script tags. It falls back to GitHub Pages if Billy turns Pages on.
 - **Publish after any chart change:** `DRY_RUN=1 EXPECT_MD5=<md5> bash tools/publish.sh <code-block.txt>` to test, then `EXPECT_MD5=<md5> bash tools/publish.sh <code-block.txt>` to commit, push and verify. By default it reads the Mac's `code-block.txt`. It refuses the preview index.html, refuses a big shrink unless ALLOW_SHRINK=1, and does nothing if the chart is unchanged. It clones the repo into `handoff/2026-12-16/publish-repo/` (kept outside tools/ for the folder rule).
 - The handoff copy of publish.sh was adjusted: paths point next to the script instead of `/workspace`, and on macOS, which has no `flock`, it uses a lock folder. It was tested with DRY_RUN=1 on the old bot's Linux computer: no change, nothing pushed.
@@ -272,8 +272,14 @@ The full research folder is `work/hofstra-gap/`: Hofstra roster pages by year (`
 Billy said: "and there's GOTTA be a better pic of mary lou breen". Her current chart photo:
 https://images.squarespace-cdn.com/content/52b21c53e4b0f4d6ae2f6fc7/2652572f-4ccd-4721-b5e3-cc8e8b4ebccc/mary_lou_breen_1_main.jpg (caption "1981, UConn Athletics").
 - **No better photo was found, so the current one stays.**
-- **Pending Breen photo swap:** a new 1981 Hartford Courant action shot is in `uploadpics/mary_lou_breen_1_main.jpg` (MD5 `1aedc8d64ee7c2df837395d35e3e28d9`). It is waiting on Billy's Squarespace upload and the CDN link. The caption will be "1981, Hartford Courant". Don't touch uploadpics until then.
-- **Prepared, not applied (Dec 16, about 4:05 PM ET):** Billy wants Breen's current main photo and the 1977 Spartan option dropped, replaced by the Hartford Courant shot, with no extra photos. The chart's PLAYER_PHOTOS entry `"mary lou breen"` currently has only the main src `…/2652572f-4ccd-4721-b5e3-cc8e8b4ebccc/mary_lou_breen_1_main.jpg`, caption "1981, UConn Athletics", and no `more` list; the 1977 Spartan option is only in `work/breen-photos/`, not on the chart. When the CDN link arrives, set that entry to `src: "<CDN link>"`, `caption: "1981, Hartford Courant"`, with no `more`. Nothing has been changed yet.
+- ~~Pending Breen photo swap~~ (superseded, see below): a new 1981 Hartford Courant action shot is in `uploadpics/mary_lou_breen_1_main.jpg` (MD5 `1aedc8d64ee7c2df837395d35e3e28d9`). It is waiting on Billy's Squarespace upload and the CDN link. The caption will be "1981, Hartford Courant". Don't touch uploadpics until then.
+- **Prepared, not applied (Dec 16, about 4:05 PM ET):** Billy wants Breen's current main photo and the 1977 Spartan option dropped, replaced by the Hartford Courant shot, with no extra photos. The chart's PLAYER_PHOTOS entry `"mary lou breen"` currently has only the main src `…/2652572f-4ccd-4721-b5e3-cc8e8b4ebccc/mary_lou_breen_1_main.jpg`, caption "1981, UConn Athletics", and no `more` list; the 1977 Spartan option is only in `work/breen-photos/`, not on the chart. When the CDN link arrives, set that entry to `src: "<CDN link>"`, `caption: "1981, Hartford Courant"`, with no `more`. This plan was superseded by the swap below.
+- **Breen photo swap: done (Dec 16, 6:30 PM ET).** Billy approved a new photo and said "nono i want the whole thing": the full 1981 Hartford Courant page, photo plus headline and article. `PLAYER_PHOTOS["mary lou breen"]` is now:
+  - src: `https://images.squarespace-cdn.com/content/52b21c53e4b0f4d6ae2f6fc7/b19a7c7c-a2d2-4859-b104-1d6c0941fd83/IMG_6508.png?content-type=image%2Fpng`
+  - caption: "1981, Hartford Courant"
+  - more: []
+  The old main photo ("1981, UConn Athletics") is gone from the chart. The 1977 Spartan option was never on the chart. No other photo, career, survey or score changed. Backup: `backups/2026-12-16/pre-breen-photo-1828-code-block.txt` and `-index.html` (d60f1d85 / 5ff950fc). jsdom QA 21/21, including the rendered card showing one image with the new caption and no "ind" artifacts. Published: code block `247f8481…`, index `91be670c…`, version `fd9d4b88249f`, commit `316f3b2`.
+  `uploadpics/mary_lou_breen_1_main.jpg` (MD5 `1aedc8d64ee7c2df837395d35e3e28d9`) was not used and was left in place, not deleted.
 - The only alternative found is a grainy 1977 Spartan (Castleton State) action shot.
 - Leads not yet checked: the UConn Nutmeg yearbooks 1979–82 on e-yearbooks, newspapers.com, and the CT Soccer Hall of Fame 2015 photos. Billy has e-yearbooks and newspapers.com access and can log an assistant in.
 - **Billy has seen this result.**
