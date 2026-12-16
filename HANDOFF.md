@@ -23,10 +23,10 @@ Folder: `/Users/williamreno/grok/ncaahistory/handoff/2026-12-16/` on Billy's Mac
 ## 2. Chart files and current state (Dec 16, 2026)
 | File | Path on the Mac | MD5 |
 |---|---|---|
-| Chart code block | `/Users/williamreno/grok/ncaahistory/code-block.txt` | `0aab6b545788717ff40e1136b425c431` (759,965 bytes) |
-| Local preview | `/Users/williamreno/grok/ncaahistory/preview/index.html` | `3851e52a102a024502bad50c4fdc73dc` |
+| Chart code block | `/Users/williamreno/grok/ncaahistory/code-block.txt` | `d0ec8848ae05885aba040b4444f08c38` (760,570 bytes) |
+| Local preview | `/Users/williamreno/grok/ncaahistory/preview/index.html` | `6ae820704f70a16ef06065171a9e2c29` |
 
-- The decoded JavaScript of both files is identical (MD5 `a868c603453ed74681ad6250d0285ee9`). `preview/index.html` is the code block wrapped in a standalone HTML page.
+- The decoded JavaScript of both files is identical (MD5 `7fe239f048f932b66c7d2f76b5c904a0`). `preview/index.html` is the code block wrapped in a standalone HTML page.
 - PLAYER_PHOTOS has **442** entries. Every photo src is on Billy's Squarespace CDN except the 10 Getty srcs (section 5).
 - Backups live in `/Users/williamreno/grok/ncaahistory/backups/<YYYY-MM-DD>/`, and that folder holds loose files only. Today's is `backups/2026-12-16/`.
 - Prepared photos waiting for Billy go in `/Users/williamreno/grok/ncaahistory/uploadpics/`. After the photo rehost it held only `.DS_Store`.
@@ -101,7 +101,7 @@ jsdom setup: `cd tools && npm install` installs jsdom into `tools/node_modules`.
 ## 7. GitHub publishing
 - Repo: https://github.com/billreno/ncaa-gk-history (branch main). Since Dec 16, chart updates go to GitHub instead of Billy pasting code into Squarespace.
 - Repo layout: `chart.html` (byte-identical to code-block.txt), `v/<hash>/chart.html` (immutable copy per version; hash = first 12 hex characters of the file's sha256), `index.html` (standalone preview), `version.json` (current version, path, MD5, sha256, bytes, published time), `README.md`, `.nojekyll`.
-- Current published version: `e6f23640a9b7`, MD5 `0aab6b545788717ff40e1136b425c431`.
+- Current published version: `0eddfe6d3b57`, MD5 `d0ec8848ae05885aba040b4444f08c38` (includes the Wachsberger Hofstra women add; publish commit `b9a28f4`).
 - **Loader:** `tools/squarespace-loader.txt` is the snippet Billy pastes once into a Squarespace Code Block. It reads `version.json` from `https://raw.githubusercontent.com/billreno/ncaa-gk-history/main/` (about a 5-minute cache), loads `v/<hash>/chart.html`, injects it into the page and re-creates its script tags. It falls back to GitHub Pages if Billy turns Pages on.
 - **Publish after any chart change:** `DRY_RUN=1 EXPECT_MD5=<md5> bash tools/publish.sh <code-block.txt>` to test, then `EXPECT_MD5=<md5> bash tools/publish.sh <code-block.txt>` to commit, push and verify. By default it reads the Mac's `code-block.txt`. It refuses the preview index.html, refuses a big shrink unless ALLOW_SHRINK=1, and does nothing if the chart is unchanged. It clones the repo into `handoff/2026-12-16/publish-repo/` (kept outside tools/ for the folder rule).
 - The handoff copy of publish.sh was adjusted: paths point next to the script instead of `/workspace`, and on macOS, which has no `flock`, it uses a lock folder. It was tested with DRY_RUN=1 on the old bot's Linux computer: no change, nothing pushed.
@@ -234,12 +234,13 @@ The 43 (chart schools and years; "est" means the score is an estimate):
 16. **Olivia Shippee**: listed as a senior in 2026 after a 2023 redshirt-style year, so she may play in 2027. She's marked complete with lastSurveyed 2026, so she comes back up under the t+2 rule.
 17. **Rank-6 keepers in general**: none of the 11 has a pro career, caps or hall credit in my searches. The search was web-only, so a deeper newspapers.com check could still turn up W-League or WUSA years. Note that the W-League counts as amateur under the standing rules, the same way USL W is treated.
 
-### (b) Hofstra's gap: research finished, nothing approved
+### (b) Hofstra's gap: women done (Wachsberger added, approved by Billy); men still open
 Billy asked: "also find a gk for hofstra's gap". The chart's Hofstra keepers are all men: John Szaro 1979–1981, Matthias Gumbrecht 2002–2005 and Wessel Speel 2020–2023. No Hofstra women are on the chart.
 Result, as reported by the research:
 - **Women:** the candidate is **Becky (Rebecca) Wachsberger, 2001–2005**, a confirmed starter, NSCAA All-Region 2003–05, likely 0.5 points.
 - **Men, gap 1954–78:** **no confirmed starter.** Candidates are **Tom McGinley** (All-MAC 1967–68, All-NY Region 1968) and **George LasCaris** (goalkeeper 1976–79). Their starts still need checking in newspapers.com or the Hofstra Nexus yearbooks.
-- **Billy hasn't approved any chart add yet.** He was asked whether to add Wachsberger and **hasn't answered yet.**
+- **Women: done.** Billy approved with "add her ya". On Dec 16, 2026 (about 3:08 PM ET) Becky (Rebecca) Wachsberger was added as `{"name":"Becky Wachsberger","school":"Hofstra","years":"2001–2005","gender":"women","complete":true,"awardPoints":0.5}`, with `{"name":"Becky Wachsberger","gender":"women","lastSurveyed":2026}` in careerSurvey.removed. Score 0.5. Hofstra women left the gap board's empty-program placeholder (#91, gap 1993–2026) and now sits at #385 as a normal gap row (gap 2005–2026). The years come from the Hofstra rosters (Rebecca Wachsberger listed 2001 Fr. through 2005 R-Sr.) and the record book's career saves line "2001-05". Backups: `backups/2026-12-16/pre-wachsberger-hofstra-1508-code-block.txt` and `-index.html`.
+- **Men, gap 1954–78: still open.** No men's keeper has been added.
 
 The full research folder is `work/hofstra-gap/`: Hofstra roster pages by year (`rost/` men 1954–1982, `wrost/` women), player bio pages (`bio/`), record books, year-by-year pages, LA84 archive texts (`la84/`) and helper scripts. For the folder rule, the folder's loose top-level files were moved into `work/hofstra-gap/pages/`. There was no separate written report file in the folder.
 
