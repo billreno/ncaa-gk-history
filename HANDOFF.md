@@ -1,11 +1,11 @@
-# NCAA goalkeeper history chart: handoff, Dec 16, 2026 (written about 2:30 PM ET)
+# NCAA goalkeeper history chart: handoff, Dec 16, 2026 (written about 2:30 PM ET, refreshed about 2:40 PM ET)
 
 You are taking over Billy V's "History of College Goalkeepers" chart on everybodysoccer.com from his previous bot, which ran on a different account. You can't see that bot's computer, memory or chat history. This folder has what you need. Read this file first.
 
 Folder: `/Users/williamreno/grok/ncaahistory/handoff/2026-12-16/` on Billy's Mac
 - `docs/`: this file, plus `standing-chart-rules-from-memory.md`, a copy of the long list of chart rulings Billy has made (scoring, gap board, halls, banners, UI and so on). Check it before changing scoring or layout.
 - `tools/`: decode/re-encode scripts, the GitHub publish script, the Squarespace loader, the jsdom QA scripts, the survey standing rules and an example survey batch payload.
-- `work/`: survey scope and partial survey batches, the photo-rehost manifests, the Hofstra gap research and partial Breen photo material.
+- `work/`: the survey scope and the five survey batches, the photo-rehost manifests, the Hofstra gap research and the Breen photo options.
 
 ## 1. Billy and how he likes to work
 - Call him **Billy V** (his name is William Reno; he also goes by William).
@@ -114,10 +114,14 @@ The old account had other bots working on related projects: portraits bots (phot
 
 ## 9. Open work
 
-### (a) Survey of the 43 keepers at 0.4 or higher not yet fully surveyed
+### (a) Survey of the 43 keepers at 0.4 or higher not yet fully surveyed: research finished
 - Billy asked: "wonderful thank you. can you survey every gk that's at or over .4?" Of 2,162 keepers at 0.4 or higher, 43 weren't fully surveyed. Asked which to survey, **Billy answered: "Just the 43 that aren't fully surveyed."** Another 323 keepers were surveyed before and come due for re-survey in 2027. Those are not in scope.
-- Plan: batches of about 10, every fact sourced, proposed scores sent to Billy before anything goes on the chart. Nothing from this survey has been written to the chart.
-- `work/survey-04/scope/keepers.csv` lists all 2,162 keepers with score, est flag, survey status and so on. `work/survey-04/scope/scope43.json` is the list of the 43.
+- **All 43 are now surveyed**, in five batches: `work/survey-04/batch1/` to `work/survey-04/batch5/`, each with historian-payload.md (the proposed row changes), summary.md and questions.md.
+- **Nothing from this survey is on the chart. Billy hasn't approved anything yet.** Show him the proposals and wait for his typed OK.
+- Proposed outcome: **30 proposed complete** (complete:true, added to careerSurvey.removed with lastSurveyed 2026) and **13 stay on the board**. Note: the count relayed at handoff time said 29 complete and 14 on the board, but the five batch summaries list 30 complete and 13 on the board. Go by the summaries and payloads.
+- **Starter-credit method is open:** Billy was asked which to use, 0.1 × starts ÷ team games per season (the proposed method, batch-50 rule) or a flat 0.1 per starting season (the Dec 16 gap rounds used 0.1 per season as primary starter and 0.05 for a split). **No answer yet.** The proposed scores below use the fractional method.
+- `work/survey-04/scope/keepers.csv` lists all 2,162 keepers with score, est flag, survey status and so on. `work/survey-04/scope/scope43.json` is the list of the 43. Saved source pages are in `work/survey-04/src/`, and search and stats pulls are in `work/survey-04/scope/`.
+- Survey rules: `tools/survey-standing-rules.md`. Format example: `tools/example-survey-batch-payload.md`. Include starter status in every survey.
 
 The 43 (chart schools and years; "est" means the score is an estimate):
 1. Tom Tate (men) — San Diego 1990–1994; score 1.7; on board, not fully surveyed; in careerSurvey.keepers: no
@@ -164,42 +168,100 @@ The 43 (chart schools and years; "est" means the score is an estimate):
 42. Susan Curtis (women) — Rutgers 1993–1996; score 0.4; on board, not fully surveyed; in careerSurvey.keepers: no
 43. Valerie Vogler (women) — LSU 2004–2007; score 0.4; on board, not fully surveyed; in careerSurvey.keepers: no
 
-- **Batch 1 (men 1–7)** is researched: `work/survey-04/batch1/` (historian-payload.md, summary.md, questions.md). Proposed: Tom Tate 1.7, unchanged, stays on board (question about a possible fourth San Diego Flash year). Brian Mullen 0.4 to 0.3, stays on board (Gonzaga 1998 was a sit-out year). George Kokodynski 0.4, complete. Lorenzo Gordon est 0.4 to 0.08, complete. Marco Velez est 0.4 to 0.2, complete. Mark Stepovich 0.4, already complete, only needs a careerSurvey.removed entry. Matt Mozynski est 0.4 to 0.5, stays on board (post-college pro unconfirmed).
-- **Batch 2 (men 8–14)** is researched: `work/survey-04/batch2/`. Proposed: Matt Zambetti est 0.4 to 0.25, Pierre Gardan to 0.2, Ryan Curtis to 0.23, Sawyer Gaffney to 0.23, Tom McConnell 0.4 (only lacked the complete flag and removed entry), Weston Joyner to 0.09 (D2), Will Watson to 0.12, all marked complete. Open questions: whether D2 starter credit should be halved, and whether starter credit should be fractional (0.1 × starts ÷ team games, the batch-50 rule) or 0.1 per season as primary starter and 0.05 for a split.
-- **Women 15–43 (29 keepers): research had started but no batch was written yet** as of this handoff (about 2:27 PM ET). Partial women's stats pulls are in `work/survey-04/scope/stats-w1.json` and `search-w3.json`.
-- Neither batch had been shown to or approved by Billy when this was written. Source pages saved during research are in `work/survey-04/scope/` and `work/survey-04/src/`.
-- Survey rules: `tools/survey-standing-rules.md`. Format example: `tools/example-survey-batch-payload.md`. Include starter status in every survey.
+#### Proposed results, copied from batch summaries 1–5
+| # | Batch | Keeper | Old score | Proposed score | Proposed status | Why |
+|---|---|---|---|---|---|---|
+| 1 | 1 | Tom Tate | 1.7 | 1.7 | stays on board | Award and 1998–2000 Flash confirmed; a 4th Flash year is claimed but unsourced |
+| 2 | 1 | Brian Mullen | 0.4 | 0.3 | stays on board | Gonzaga 1998 was a sit-out year, so its 0.1 is dropped; USF starts still a fallback |
+| 3 | 1 | George Kokodynski | 0.4 | 0.4 | complete | NU record book: 1987–90, 330 saves, 16 shutouts; no honors (no Big Ten before 1991) or pro |
+| 4 | 1 | Lorenzo Gordon | est 0.4 | 0.08 (0.1) | complete | 14 starts over 4 AU seasons; ODU 2024 backup |
+| 5 | 1 | Marco Velez | est 0.4 | 0.2 | complete | 40 starts over 4 seasons; only All-Freshman/All-Tournament honors |
+| 6 | 1 | Mark Stepovich | 0.4 | 0.4 | complete (already complete:true; only needs the careerSurvey.removed entry) | Only needs the careerSurvey.removed entry |
+| 7 | 1 | Matt Mozynski | est 0.4 | 0.5 | stays on board | 2017 2nd-team All-Big South; post-college pro unconfirmed |
+| 8 | 2 | Matt Zambetti | est 0.4 | 0.25 | complete | VT 2019 bench (row widened), 10+2 VT starts; 34 UMass starts |
+| 9 | 2 | Pierre Gardan | est 0.4 | 0.2 | complete | 41 starts, mostly 2015–16; no scored honors; amateur clubs only |
+| 10 | 2 | Ryan Curtis | est 0.4 | 0.23 (0.2) | complete | 40 starts in three seasons; 2020 canceled; NPSL only after |
+| 11 | 2 | Sawyer Gaffney | est 0.4 | 0.23 (0.2) | complete | 2016 bench; 39 starts 2017–19; Kickers 2016 was during college |
+| 12 | 2 | Tom McConnell | 0.4 | 0.4 | complete | Already fully sourced; only lacked the complete flag/removed entry |
+| 13 | 2 | Weston Joyner | est 0.4 | 0.09 (0.1) | complete | D2; 14 starts in 2025 only; not on the 2026 team |
+| 14 | 2 | Will Watson | est 0.4 | 0.12 (0.1) | complete | 19 starts over 2022–24 |
+| 15 | 3 | Nevena Stojokovic | est 0.4 | 0.26 (0.3) | complete | FIU 2014–15, 2017 starts 18/18, 12/19, 15/15; no scored honors, no pro |
+| 16 | 3 | Reiley Fitzpatrick | est 0.4 | 0.33 (0.3) | complete | NU 2022–25 (7 starts, 18/18, 19/19, none) + NEW Georgetown 2026 16/17 |
+| 17 | 3 | Sarah Martin | est 0.4 | 0.3 | complete | Minnesota 2023 bench, then 22/22, 17/17, 18/18; no all-conference |
+| 18 | 3 | Sarah Wommack | est 0.4 | 0.17 (0.2) | complete | App State 19/19 (2024), Miss. State 14/20 (2025), 0 starts in 2026 |
+| 19 | 3 | Alessandra Bastidas | 0.4 | 0.23 (0.2) | complete | split starts 12/21, 12/18, 14/19, 6/19; never All-SWAC |
+| 20 | 3 | Brie Haynes | 0.4 | 0.4 | stays on board | starts known, team game totals missing |
+| 21 | 3 | Brooke Lang | 0.4 | 0.4 | complete | SBU 1989–92 record-book four-year starter; no honors/hall |
+| 22 | 3 | Carly McCabe | 0.4 | 0.4 | stays on board | years confirmed, per-season starts not found |
+| 23 | 3 | Heather Joye | 0.4 | 0.4 | stays on board | roster 2005–08 confirmed, starts not found |
+| 24 | 3 | Karen Cook | 0.4 | 0.4 | complete | Cal 1993–96 record holder; only All-Academic honors |
+| 25 | 4 | Katie Marcy | 0.4 | 0.4 | stays on board | years widened to 2010–2014 (2012 redshirt); 2014 starts not found |
+| 26 | 4 | Lauren Malcolm | 0.4 | 0.4 | complete | SBU 2016–19 four-year starter (record book); no honors/hall |
+| 27 | 4 | Lindsay Allen | 0.4 | 0.4 | stays on board | no source found (D2 era) |
+| 28 | 4 | Miki Wilson | 0.4 | 0.4 | complete | CSU 2002–05 career saves leader; only all-tournament honors |
+| 29 | 4 | Nicole Markert | 0.4 | 0.4 | complete | SBU 2007–10 starter (record book); only academic honors |
+| 30 | 4 | Rachel Bachtel | 0.4 | 0.4 | stays on board | 2007–09 started every game; 2010 not confirmed |
+| 31 | 4 | Sarah Reginio | 0.4 | 0.4 | stays on board | no source found |
+| 32 | 4 | Stacy Himes | 0.4 | 0.4 | stays on board | 48 starts in 1994–97 but 1995 role unclear; may be about 0.3 |
+| 33 | 5 | Meghann Loseke | 0.4 | 0.4 | complete | Colorado College 2001–2004 |
+| 34 | 5 | Melissa Onstad | 0.4 | 0.4 | complete | Oregon State 2003–2006 |
+| 35 | 5 | Natalie McDowell | 0.4 | 0.4 | complete | Washington State 1990–1993 |
+| 36 | 5 | Olivia Shippee | 0.4 | 0.4 | complete | Boston College 2023–2026 |
+| 37 | 5 | Rachel Elsby | 0.4 | 0.4 | complete | Miami 1999–2002 |
+| 38 | 5 | Rachel Middleman | 0.4 | 0.4 | complete | Ohio State 2010–2013 |
+| 39 | 5 | Rhylee DeCrane | 0.4 | 0.4 | complete | Mississippi State 2014–2018 |
+| 40 | 5 | Shannon Myers | 0.4 | 0.4 | stays on board | Syracuse 2001–2003 (2004?) |
+| 41 | 5 | Stacey Adams | 0.4 | 0.4 | stays on board | West Virginia 1996–1998 (1995?) |
+| 42 | 5 | Susan Curtis | 0.4 | 0.4 | complete | Rutgers 1993–1996 |
+| 43 | 5 | Valerie Vogler | 0.4 | 0.4 | complete | LSU 2004–2007 |
+
+#### Open questions (Q1–Q17, from the batch questions.md files; none answered yet)
+1. **Tom Tate**: USD's guide says four Flash seasons; StatsCrew shows 1998–2000. Default: keep pro 1998–2000 (1.2), mark complete. Or hold him until a fourth year is sourced?
+2. **Brian Mullen**: Gonzaga 1998 was a sit-out year (Spokesman-Review), so I propose dropping its 0.1 starter credit (0.4 → 0.3). His USF 1995–97 0.3 is still a fallback ("three good seasons"), with no record book found. Default: apply the drop, leave him on the board.
+3. **Lorenzo Gordon**: ODU 2024 starts not found (Arnesen was the main keeper). Default: 2024 row with no points, mark complete.
+4. **Matt Mozynski**: post-college pro "in Canada, the Dominican Republic, Charlotte and Chattanooga" (Chattanooga FC per Transfermarkt; Charlotte likely Stumptown Athletic, NISA). No years or leagues are confirmed. Default: no pro added, stays on the board. Or count Chattanooga FC/Stumptown if Billy knows the seasons?
+5. **Weston Joyner** (Chico State, D2): should D2 starter credit run at 50% like D2 honors? Default: full scale (0.09). At 50% it would be 0.04 (still shows 0.1 under the "nothing rounds to 0" floor, though the stored value would differ). Precedent: Quinnipiac NAIA-era keepers got full 0.1 starter seasons.
+6. **Starter-credit method** (all est.-only keepers): I used the batch-50 rule (0.1 × starts ÷ team games per season). The Dec 16 gap rounds used 0.1 per season as primary starter and 0.05 for a split season, which would raise most of these by about 0.05–0.1. Default: the batch-50 fractional values in the payload; I can recompute under the other rule if Billy prefers.
+7. **Nevena Stojokovic**: the chart spells her name "Stojokovic"; FIU and the record book spell it "Stojakovic." Rename the chart entry? Default: no rename (payload keeps the chart spelling).
+8. **Reiley Fitzpatrick 2022**: she started NU's first 7 games, but the 2022 team game count wasn't found. I used about 18 games (0.04). If the real count is different, the total moves by about 0.01.
+9. **Sarah Martin / Sarah Wommack**: both were still in school in 2026 and might play in 2027. I marked them complete with lastSurveyed 2026, so they come back up under the t+2 rule. Should they stay on the board instead?
+10. **Brie Haynes**: her starts are known (17, 14, 2, 17, 14), but team game totals for 2014, 2015 and 2017 weren't found. Under the fractional rule she'd be about 0.32–0.37 (shows 0.3 or 0.4). Under the 0.1-per-primary-starter-season rule she stays at 0.4. Default: keep 0.4 and leave her on the board.
+11. **Carly McCabe / Heather Joye**: their years are confirmed, but per-season starts weren't found (the Holy Cross and old UCA stats pages don't load). Both stay on the board at 0.4. Could Billy check e-yearbooks or newspapers.com for them?
+12. **Katie Marcy, Rachel Bachtel, Stacy Himes**: each keeper's confirmed seasons add up to about 0.3. 0.4 needs one more full starting season: Marcy 2014, Bachtel 2010, or Himes 1995 (where a different keeper made most of the saves). Keep 0.4 until someone checks, or drop to 0.3 now? Default: keep 0.4 and leave them on the board.
+13. **Lindsay Allen (USC Spartanburg, D2 2000–03) and Sarah Reginio (Central Connecticut 1996–99)**: no source turned up for either keeper's years, starts or honors. These are good newspapers.com or e-yearbook targets. Both stay on the board.
+14. **Rachel Elsby**: the 2002 student paper says she spent five years with the team, but the Miami rosters I found show 1999–2002. Should the row be 1998–2002?
+15. **Shannon Myers** (Syracuse 2001–03 confirmed, Senior listed) and **Stacey Adams** (WVU 1996–98, a sophomore in WVU's first season): is there a 2004 Syracuse season for Myers, or a 1995 year somewhere else for Adams? Both stay on the board until that's confirmed. Their score is fixed at 0.4 either way.
+16. **Olivia Shippee**: listed as a senior in 2026 after a 2023 redshirt-style year, so she may play in 2027. She's marked complete with lastSurveyed 2026, so she comes back up under the t+2 rule.
+17. **Rank-6 keepers in general**: none of the 11 has a pro career, caps or hall credit in my searches. The search was web-only, so a deeper newspapers.com check could still turn up W-League or WUSA years. Note that the W-League counts as amateur under the standing rules, the same way USL W is treated.
 
 ### (b) Hofstra's gap: research finished, nothing approved
 Billy asked: "also find a gk for hofstra's gap". The chart's Hofstra keepers are all men: John Szaro 1979–1981, Matthias Gumbrecht 2002–2005 and Wessel Speel 2020–2023. No Hofstra women are on the chart.
 Result, as reported by the research:
 - **Women:** the candidate is **Becky (Rebecca) Wachsberger, 2001–2005**, a confirmed starter, NSCAA All-Region 2003–05, likely 0.5 points.
 - **Men, gap 1954–78:** **no confirmed starter.** Candidates are **Tom McGinley** (All-MAC 1967–68, All-NY Region 1968) and **George LasCaris** (goalkeeper 1976–79). Their starts still need checking in newspapers.com or the Hofstra Nexus yearbooks.
-- **Billy hasn't approved any chart add yet.** Show him the findings and ask before adding anyone.
+- **Billy hasn't approved any chart add yet.** He was asked whether to add Wachsberger and **hasn't answered yet.**
 
 The full research folder is `work/hofstra-gap/`: Hofstra roster pages by year (`rost/` men 1954–1982, `wrost/` women), player bio pages (`bio/`), record books, year-by-year pages, LA84 archive texts (`la84/`) and helper scripts. For the folder rule, the folder's loose top-level files were moved into `work/hofstra-gap/pages/`. There was no separate written report file in the folder.
 
-### (c) Mary Lou Breen: better photo, search in progress
+### (c) Mary Lou Breen: better photo, search finished
 Billy said: "and there's GOTTA be a better pic of mary lou breen". Her current chart photo:
 https://images.squarespace-cdn.com/content/52b21c53e4b0f4d6ae2f6fc7/2652572f-4ccd-4721-b5e3-cc8e8b4ebccc/mary_lou_breen_1_main.jpg (caption "1981, UConn Athletics").
-- The search was still running. No options or contact sheet had been produced: the output folder was still empty.
-- `work/breen-photos/` has partial material: `current-chart-photo.webp` (the current photo), `crop23.jpg` and `pg-000.jpg` (yearbook page candidates), `rb_sheet.jpg` and `cmp.jpg` (record-book image sheets and a comparison), and `wb_breen_*.jpg` (small images from archived hall-of-fame pages). None of these has been reviewed or shown to Billy.
-- Next: finish the search, show Billy options on a contact sheet, and follow the photo pipeline in section 5 after he picks one.
+- **No better photo was found, so the current one stays.**
+- The only alternative found is a grainy 1977 Spartan (Castleton State) action shot.
+- Leads not yet checked: the UConn Nutmeg yearbooks 1979–82 on e-yearbooks, newspapers.com, and the CT Soccer Hall of Fame 2015 photos. Billy has e-yearbooks and newspapers.com access and can log an assistant in.
+- **Billy has seen this result.**
+- `work/breen-photos/` holds the finished output: `current.jpg` (the current photo), `opt-1.jpg` (the 1977 Spartan alternative) and `breen_options.jpg` (the options sheet).
 
 ### (d) Parked items
-The previous bot's chat history couldn't be read from here, so the exact status of each parked item isn't known. Below is what the chart data, the chart's change log and saved memory show. Ask Billy what each one is waiting on before acting.
+Status from the previous bot's chat history, as relayed for this handoff:
 
-- **Delete z.old?** Undecided. Billy asked whether to delete z.old. `/Users/williamreno/grok/z.old/` holds the old ncaahistory build files moved there on Dec 16. Don't delete anything without his typed OK.
-- **Fahey:** Erin Fahey (Portland women, 1991–1995, score 7.3, already surveyed) has three photos on the CDN. The parked question isn't recorded here.
-- **Schneider:** memory records that Sydney Schneider (UNC Wilmington) stays college 2017–2020 and pro 2021–present. The parked question isn't recorded here.
-- **Koleilat:** Jassem Koleilat (Iowa Western 2019, New Hampshire). On Oct 15, 2026 his New Hampshire years were changed from 2020–2022 to 2021–2022 at Billy's request. The chart now shows New Hampshire 2020–2022, so check whether that's intended. The parked question isn't recorded here.
-- **Kogut:** Mike Kogut (La Salle men, 1980–1983) has awardPoints 0.5 for a 1982 D1 all-region honor. An earlier note says to ignore "Philly Soccer 7" because he already has that 0.5. The parked question isn't recorded here.
-- **Shared AA cells:** a standing rule says that when two or more keepers share an All-America slot, each gets full value unless they're teammates on the same team, in which case the value is split. The parked question isn't recorded here.
-- **Rankings audit:** no record found here. Ask Billy.
-- **Rupp rehost:** Roger Rupp's (St. Louis men) photo `rupp_team_hi.jpg` is already on Billy's CDN. The parked question isn't recorded here.
-- **LaBerge 1999:** Michael LaBerge (Yavapai 1993, Evansville 1994–1996). His stored pro span is 1995 plus 1997–2000. A Dec 1 rule says his 1996 stays out because it was USISL Premier. The parked question about 1999 isn't recorded here.
-- **Swallen:** John Swallen (Ripon College) was listed as "still held" and "not added" in the college.pro USISL logs from Nov 25 and Nov 30, 2026. He isn't in the chart data.
-- **Bellamy's 2027 re-survey:** on Dec 1, 2026 Billy said to make sure Bellamy, Osborn and Knox get re-surveyed in 2027, which he would ask for later. Sydney Bellamy (Southern women, 2021–2024) has lastSurveyed 2026.
+- **Erin Fahey:** done. Her pro years are 1996–2002, and Billy said fine (Oct 15).
+- **Puerto Rico red and New Zealand black banners:** done, on the chart.
+- **Koleilat:** on Oct 15 Billy said to change his New Hampshire years to 2021–22. On Oct 29 he reversed that, so Koleilat stays at 2020–22. **The current 2020–22 on the chart is correct.**
+- **Sydney Schneider (UNC Wilmington):** Billy said "17-present is what it should be". It was flagged on Oct 29 as the one loose end. Memory also records "stays college 2017–2020 and pro 2021–present". **Confirm with Billy how the years should display.**
+- **Kogut:** Billy said "look more into this" about whether Mike Kogut's Philly Soccer 7 counts as pro. Research was started, but no final decision is recorded.
+- **Still open, no details recorded here; ask Billy about each:** delete z.old? (`/Users/williamreno/grok/z.old/` holds the old ncaahistory build files moved there on Dec 16; don't delete anything without his typed OK), the rankings audit, the Rupp rehost, LaBerge 1999, Swallen, and Bellamy's 2027 re-survey (on Dec 1 Billy asked that Bellamy, Osborn and Knox be re-surveyed in 2027, when he asks for it).
+- **Shared AA cells** was on the earlier parked list, but no status was provided for this refresh. A standing rule says that when two or more keepers share an All-America slot, each gets full value unless they're teammates on the same team, in which case the value is split. Ask Billy if it comes up.
 
 ## 10. Tools reference (`tools/`)
 | File | What it does |
