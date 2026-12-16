@@ -1,4 +1,4 @@
-# NCAA goalkeeper history chart: handoff, Dec 16, 2026 (written about 2:30 PM ET, refreshed about 2:40 PM ET, updated about 3:20 PM ET)
+# NCAA goalkeeper history chart: handoff, Dec 16, 2026 (written about 2:30 PM ET, refreshed about 2:40 PM ET, updated about 3:20 PM ET, and about 4:05 PM ET)
 
 You are taking over Billy V's "History of College Goalkeepers" chart on everybodysoccer.com from his previous bot, which ran on a different account. You can't see that bot's computer, memory or chat history. This folder has what you need. Read this file first.
 
@@ -23,10 +23,10 @@ Folder: `/Users/williamreno/grok/ncaahistory/handoff/2026-12-16/` on Billy's Mac
 ## 2. Chart files and current state (Dec 16, 2026)
 | File | Path on the Mac | MD5 |
 |---|---|---|
-| Chart code block | `/Users/williamreno/grok/ncaahistory/code-block.txt` | `c23295456e70ea04973164a5af0e8a96` (762,130 bytes) |
-| Local preview | `/Users/williamreno/grok/ncaahistory/preview/index.html` | `fe239b1860de23260838cae0bdd26ebe` (762,496 bytes) |
+| Chart code block | `/Users/williamreno/grok/ncaahistory/code-block.txt` | `d60f1d858ff64602f05292d1e244720a` (764,436 bytes) |
+| Local preview | `/Users/williamreno/grok/ncaahistory/preview/index.html` | `5ff950fce34de3bba7f7b0ad3d91ad12` (764,802 bytes) |
 
-- The decoded JavaScript of both files is identical (MD5 `7a44e69a25da8492f7f3b86434e37ca2`). `preview/index.html` is the code block wrapped in a standalone HTML page.
+- The decoded JavaScript of both files is identical (MD5 `6fa3aa90306946476f20729d1a76f2e3`). `preview/index.html` is the code block wrapped in a standalone HTML page.
 - PLAYER_PHOTOS has **442** entries. Every photo src is on Billy's Squarespace CDN except the 10 Getty srcs (section 5).
 - Backups live in `/Users/williamreno/grok/ncaahistory/backups/<YYYY-MM-DD>/`, and that folder holds loose files only. Today's is `backups/2026-12-16/`.
 - Prepared photos waiting for Billy go in `/Users/williamreno/grok/ncaahistory/uploadpics/`. After the photo rehost it held only `.DS_Store`.
@@ -101,7 +101,7 @@ jsdom setup: `cd tools && npm install` installs jsdom into `tools/node_modules`.
 ## 7. GitHub publishing
 - Repo: https://github.com/billreno/ncaa-gk-history (branch main). Since Dec 16, chart updates go to GitHub instead of Billy pasting code into Squarespace.
 - Repo layout: `chart.html` (byte-identical to code-block.txt), `v/<hash>/chart.html` (immutable copy per version; hash = first 12 hex characters of the file's sha256), `index.html` (standalone preview), `version.json` (current version, path, MD5, sha256, bytes, published time), `README.md`, `.nojekyll`.
-- Current published version: `934c06e2f774`, MD5 `c23295456e70ea04973164a5af0e8a96` (includes the Wachsberger Hofstra women add and the 0.4+ survey of the 30 complete keepers; publish commit `26f814c`).
+- Current published version: `0dec531b51b1`, MD5 `d60f1d858ff64602f05292d1e244720a` (includes the survey answers for Tate, Marcy, Bachtel and Himes, and the chart-wide Division II starter halving; publish commit `3a7b073`, published 4:03 PM ET). Previous: `e3f450e8abb5`, MD5 `079034e9396554fdb5aa46ea1c41dfe5` (survey answers only; commit `3b3aa9e`, 3:56 PM ET); before that `934c06e2f774`, MD5 `c23295456e70ea04973164a5af0e8a96` (commit `26f814c`).
 - **Loader:** `tools/squarespace-loader.txt` is the snippet Billy pastes once into a Squarespace Code Block. It reads `version.json` from `https://raw.githubusercontent.com/billreno/ncaa-gk-history/main/` (about a 5-minute cache), loads `v/<hash>/chart.html`, injects it into the page and re-creates its script tags. It falls back to GitHub Pages if Billy turns Pages on.
 - **Publish after any chart change:** `DRY_RUN=1 EXPECT_MD5=<md5> bash tools/publish.sh <code-block.txt>` to test, then `EXPECT_MD5=<md5> bash tools/publish.sh <code-block.txt>` to commit, push and verify. By default it reads the Mac's `code-block.txt`. It refuses the preview index.html, refuses a big shrink unless ALLOW_SHRINK=1, and does nothing if the chart is unchanged. It clones the repo into `handoff/2026-12-16/publish-repo/` (kept outside tools/ for the folder rule).
 - The handoff copy of publish.sh was adjusted: paths point next to the script instead of `/workspace`, and on macOS, which has no `flock`, it uses a lock folder. It was tested with DRY_RUN=1 on the old bot's Linux computer: no change, nothing pushed.
@@ -114,7 +114,22 @@ The old account had other bots working on related projects: portraits bots (phot
 
 ## 9. Open work
 
-### (a) Survey of the 43 keepers at 0.4 or higher not yet fully surveyed: 30 applied, 13 still on the board
+### (a) Survey of the 43 keepers at 0.4 or higher not yet fully surveyed: 30 applied earlier, 4 answered since, 9 still on the board
+
+- **Update, Dec 16 about 4:05 PM ET. Chunk A, survey answers (Billy: "98-00 is fine" and ".3 is fine").** Published as code block `079034e9…`, index `b7652cef…`, version `e3f450e8abb5`, commit `3b3aa9e`. Backup: `backups/2026-12-16/pre-survey-answers-1553-code-block.txt` and `-index.html`. jsdom QA 54/54.
+  - **Tom Tate: done.** Pro kept at 1998–2000. San Diego 1990–1994 marked complete:true; added to careerSurvey.removed with lastSurveyed 2026. Score stays 1.7. **He is off the need-to-survey board** (checked in jsdom for 2026, 2027 and 2028).
+  - **Katie Marcy, Rachel Bachtel, Stacy Himes: 0.3.** starterPoints 0.4 → 0.3 on each row, using the batch 4 payload. Marcy's Wagner row widened from "2010–2011, 2013–2014" to "2010–2014" as the payload proposed. All three marked complete:true and added to careerSurvey.removed with lastSurveyed 2026. None is still in college. All three are off the board.
+  - careerSurvey.removed 2330 → 2334. Need-to-survey board 457 → 453.
+- **Chunk B, Division II starter credit halved chart-wide (Billy pt1457u: "half d2 ya").** Published as code block `d60f1d85…`, index `5ff950fc…`, version `0dec531b51b1`, commit `3a7b073`. Backup: `backups/2026-12-16/pre-d2-half-1556-code-block.txt` and `-index.html` (the chunk A state).
+  - `careerYears` has no division field. D2 rows were identified by school and era, from chart comments, year-sheet [D2] tags and school histories.
+  - starterPoints halved on **54 D2 college rows**. Joyner's 0.045 was not halved again.
+  - **39 keepers' board scores moved** (29 men, 10 women). The other 15 halved rows sit behind an award at the same school, or behind a decorated year-sheet cell, so the score did not change.
+  - Biggest movers: Platter 4.4 → 4.2, Phillips 4.0 → 3.8; Farrell, Siljander, Derrick, Andreozzi and Lindsay Allen 0.4 → 0.2; Gascoigne, Meckien, Schott, Bratel and Lipsey 0.3 → 0.15. Murray 0.25 → 0.1 (shows 0.1). McCrory 0.05 → 0.025, which **shows 0.1** because of the floor rule (it showed 0.05 before).
+  - Board order: only the moved keepers changed place; the relative order of everyone else is unchanged. On the current need-to-survey board, Lindsay Allen dropped from 5th to 225th. The board still has the same 453 keepers.
+  - **Not halved, left for Billy:** NAIA rows (West Florida before 1995, Lipscomb before 2001, Erskine 1975–76, Missouri Southern, Cal Baptist 2010–13, Grand Canyon 1990, USC Upstate before 1992); D3 rows (Albany before 1999, Castleton State, Stevenson); D1 rows (Philadelphia Textile 1978–82, St. Francis, Longwood 2004 in D1 reclassification); rows ending in 1972 or spanning 1972 (Rigby, Benben, DuChateau 1972–75, Tusinski 1972–73), treated like the honors rule that keeps pre-1973 at full; rows spanning D2 and another division (Joye 2005–08, Daughtry 2006–09, Ambrose 1989–92, Frasca 2004–06 and 2008); women's rows before the 1986 NCAA Division II women's championship (Missouri-St. Louis women 1981–85, Missouri-Rolla 1982–84, Lewis and Clark 1979–80).
+  - **estScore unchanged.** D2 estimates not changed, because an estimate is a whole-keeper rating, not clearly a starter estimate: Buhrkuhl (Auburn Montgomery) 0.2, Keegan O'Brien (Cal State Dominguez Hills) 0.2, Roehrich (Fort Hays State) 0.2, Lanier (Seattle Pacific) 0.1, Okoroafo (West Florida) 0.1, Justin Stewart (Western Oregon) 0.3.
+- **Still on the need-to-survey board: 9 of the 10 listed, plus nobody else from the 13.** Mullen, Mozynski, Haynes, McCabe, Joye, Allen, Reginio, Myers, Adams are all still on it, unchanged except **Lindsay Allen**, whose USC Upstate 2000–2003 starter credit was halved by chunk B (0.4 → 0.2). Tate is off. Marcy, Bachtel and Himes are off.
+
 - Billy asked: "wonderful thank you. can you survey every gk that's at or over .4?" Of 2,162 keepers at 0.4 or higher, 43 weren't fully surveyed. Asked which to survey, **Billy answered: "Just the 43 that aren't fully surveyed."** Another 323 keepers were surveyed before and come due for re-survey in 2027. Those are not in scope.
 - **All 43 are now surveyed**, in five batches: `work/survey-04/batch1/` to `work/survey-04/batch5/`, each with historian-payload.md (the proposed row changes), summary.md and questions.md.
 - **Update, Dec 16 about 3:17 PM ET: the 30 keepers proposed complete are now on the chart and published.** Billy typed his own approvals: "d2 starts as half", "figure out the correct spelling for Stojakovic", and "remove martin, wommack, and shippee for now but any current gk in college (like them) need to resurface in 2027". The 13 that stay on the board got no change.
@@ -258,6 +273,7 @@ Billy said: "and there's GOTTA be a better pic of mary lou breen". Her current c
 https://images.squarespace-cdn.com/content/52b21c53e4b0f4d6ae2f6fc7/2652572f-4ccd-4721-b5e3-cc8e8b4ebccc/mary_lou_breen_1_main.jpg (caption "1981, UConn Athletics").
 - **No better photo was found, so the current one stays.**
 - **Pending Breen photo swap:** a new 1981 Hartford Courant action shot is in `uploadpics/mary_lou_breen_1_main.jpg` (MD5 `1aedc8d64ee7c2df837395d35e3e28d9`). It is waiting on Billy's Squarespace upload and the CDN link. The caption will be "1981, Hartford Courant". Don't touch uploadpics until then.
+- **Prepared, not applied (Dec 16, about 4:05 PM ET):** Billy wants Breen's current main photo and the 1977 Spartan option dropped, replaced by the Hartford Courant shot, with no extra photos. The chart's PLAYER_PHOTOS entry `"mary lou breen"` currently has only the main src `…/2652572f-4ccd-4721-b5e3-cc8e8b4ebccc/mary_lou_breen_1_main.jpg`, caption "1981, UConn Athletics", and no `more` list; the 1977 Spartan option is only in `work/breen-photos/`, not on the chart. When the CDN link arrives, set that entry to `src: "<CDN link>"`, `caption: "1981, Hartford Courant"`, with no `more`. Nothing has been changed yet.
 - The only alternative found is a grainy 1977 Spartan (Castleton State) action shot.
 - Leads not yet checked: the UConn Nutmeg yearbooks 1979–82 on e-yearbooks, newspapers.com, and the CT Soccer Hall of Fame 2015 photos. Billy has e-yearbooks and newspapers.com access and can log an assistant in.
 - **Billy has seen this result.**
